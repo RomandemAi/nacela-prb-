@@ -1,0 +1,227 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+  --font-heading: "Sora", "Sora Fallback", ui-sans-serif, system-ui, sans-serif;
+  --color-carbon: var(--carbon);
+  --color-graphite: var(--graphite);
+  --color-steel: var(--steel);
+  --color-warm-concrete: var(--warm-concrete);
+  --color-ivory: var(--ivory);
+  --color-signal-yellow: var(--signal-yellow);
+  --color-amber: var(--amber);
+  --color-romanian-blue: var(--romanian-blue);
+  --color-romanian-red: var(--romanian-red);
+  --color-availability-green: var(--availability-green);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: dark;
+  --carbon: #08090a;
+  --graphite: #15171b;
+  --steel: #7d8790;
+  --warm-concrete: #c9c0b2;
+  --ivory: #f7f2ea;
+  --signal-yellow: #f4c430;
+  --amber: #d99520;
+  --romanian-blue: #2457a7;
+  --romanian-red: #a92b34;
+  --availability-green: #38b978;
+  --background: #08090a;
+  --foreground: #f7f2ea;
+  --card: #111318;
+  --card-foreground: #f7f2ea;
+  --popover: #111318;
+  --popover-foreground: #f7f2ea;
+  --primary: #f4c430;
+  --primary-foreground: #08090a;
+  --secondary: #202329;
+  --secondary-foreground: #f7f2ea;
+  --muted: #1a1d22;
+  --muted-foreground: #b8afa3;
+  --accent: #2b2619;
+  --accent-foreground: #ffd21f;
+  --destructive: #a92b34;
+  --border: color-mix(in oklab, #f7f2ea 12%, transparent);
+  --input: color-mix(in oklab, #f7f2ea 15%, transparent);
+  --ring: #f4c430;
+  --chart-1: #f4c430;
+  --chart-2: #38b978;
+  --chart-3: #2457a7;
+  --chart-4: #d99520;
+  --chart-5: #a92b34;
+  --radius: 0.5rem;
+  --sidebar: #111318;
+  --sidebar-foreground: #f7f2ea;
+  --sidebar-primary: #f4c430;
+  --sidebar-primary-foreground: #08090a;
+  --sidebar-accent: #202329;
+  --sidebar-accent-foreground: #f7f2ea;
+  --sidebar-border: color-mix(in oklab, #f7f2ea 12%, transparent);
+  --sidebar-ring: #f4c430;
+}
+
+.dark {
+  --background: #08090a;
+  --foreground: #f7f2ea;
+  --card: #111318;
+  --card-foreground: #f7f2ea;
+  --popover: #111318;
+  --popover-foreground: #f7f2ea;
+  --primary: #f4c430;
+  --primary-foreground: #08090a;
+  --secondary: #202329;
+  --secondary-foreground: #f7f2ea;
+  --muted: #1a1d22;
+  --muted-foreground: #b8afa3;
+  --accent: #2b2619;
+  --accent-foreground: #ffd21f;
+  --destructive: #a92b34;
+  --border: color-mix(in oklab, #f7f2ea 12%, transparent);
+  --input: color-mix(in oklab, #f7f2ea 15%, transparent);
+  --ring: #f4c430;
+  --sidebar: #111318;
+  --sidebar-foreground: #f7f2ea;
+  --sidebar-primary: #f4c430;
+  --sidebar-primary-foreground: #08090a;
+  --sidebar-accent: #202329;
+  --sidebar-accent-foreground: #f7f2ea;
+  --sidebar-border: color-mix(in oklab, #f7f2ea 12%, transparent);
+  --sidebar-ring: #f4c430;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(circle at 12% 8%, color-mix(in oklab, var(--romanian-blue) 13%, transparent), transparent 28rem),
+      radial-gradient(circle at 88% 18%, color-mix(in oklab, var(--amber) 12%, transparent), transparent 24rem),
+      linear-gradient(180deg, var(--carbon), #0b0d10 42%, var(--carbon));
+    text-rendering: geometricprecision;
+  }
+  html {
+    @apply font-sans;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-normal;
+  }
+}
+
+@layer utilities {
+  .premium-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+
+  .premium-border {
+    border-color: color-mix(in oklab, var(--ivory) 12%, transparent);
+  }
+
+  .glass-card {
+    @apply border bg-card/75 shadow-2xl shadow-black/25 backdrop-blur-xl;
+    border-color: color-mix(in oklab, var(--ivory) 12%, transparent);
+  }
+
+  .premium-card {
+    @apply rounded-lg border bg-card/80 shadow-xl shadow-black/20 transition duration-200;
+    border-color: color-mix(in oklab, var(--ivory) 10%, transparent);
+  }
+
+  .premium-card:hover {
+    border-color: color-mix(in oklab, var(--signal-yellow) 24%, var(--ivory) 8%);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+  }
+
+  .industrial-grid {
+    background-image:
+      linear-gradient(90deg, color-mix(in oklab, var(--ivory) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(color-mix(in oklab, var(--ivory) 3%, transparent) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .hero-gradient {
+    background:
+      radial-gradient(circle at 18% 18%, color-mix(in oklab, var(--signal-yellow) 16%, transparent), transparent 22rem),
+      radial-gradient(circle at 82% 6%, color-mix(in oklab, var(--romanian-blue) 18%, transparent), transparent 24rem),
+      linear-gradient(135deg, rgba(8, 9, 10, 0.98) 0%, rgba(18, 20, 24, 0.96) 52%, rgba(8, 9, 10, 0.98) 100%);
+  }
+
+  .spec-number {
+    @apply font-mono font-semibold tracking-normal text-ivory tabular-nums;
+  }
+
+  .mobile-sticky-safe {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem);
+  }
+
+  .muted-industrial-text {
+    @apply text-muted-foreground;
+    color: color-mix(in oklab, var(--warm-concrete) 78%, var(--steel));
+  }
+
+  .industrial-hero {
+    background-image:
+      linear-gradient(90deg, rgba(8, 9, 10, 0.94) 0%, rgba(8, 9, 10, 0.76) 52%, rgba(8, 9, 10, 0.42) 100%),
+      linear-gradient(180deg, rgba(8, 9, 10, 0.32), rgba(8, 9, 10, 0.9)),
+      url("/images/source/truck-mounted-telescopic-articulated-work-platforms-snake-2112-smart-oil-steel.jpg");
+    background-position: center;
+    background-size: cover;
+  }
+
+  .romanian-accent-line {
+    background: linear-gradient(90deg, var(--romanian-blue) 0 30%, var(--signal-yellow) 30% 62%, var(--romanian-red) 62% 100%);
+  }
+}
